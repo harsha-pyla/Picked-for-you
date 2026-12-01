@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ec">
+  <meta name="description" content="Pick a few flowers, tuck in a little note, and make someone's ordinary day a little lovelier.">
+  <title>Picked for you — a little flower atelier</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead"><a href="./" class="brand" aria-label="Picked for you home"><span class="brand-flower">✳</span> picked for you<span class="brand-dot">.</span></a><span class="mast-note">a little thought, beautifully wrapped</span><button class="text-button" id="aboutBtn">A little about this</button></header>
+  <main id="builder">
+    <section class="intro"><div class="eyebrow">THE LITTLE FLOWER ATELIER</div><h1>Some feelings<br>look like <em>flowers.</em></h1><p>For your favourite person. For no particular reason.<br>Pick a few stems and make something only you could give.</p></section>
+    <section class="atelier" aria-label="Bouquet maker">
+      <div class="workbench">
+        <div class="bench-top"><span class="eyebrow">YOUR LITTLE ARRANGEMENT</span><button class="text-button" id="resetBtn">Start fresh</button></div>
+        <div id="bouquetArt" class="bouquet-art" aria-label="Your bouquet preview"></div>
+        <div class="bench-caption"><span class="handwritten">a handful of happy, just for you</span><span id="stemCount">5 stems, picked with love</span></div>
+        <div class="bench-bottom"><span>✳ Arranged by you</span><button class="text-button" id="downloadBtn">Save illustration</button></div>
+      </div>
+      <div class="studio">
+        <nav class="steps" aria-label="Bouquet steps"><button data-step="0" class="active"><span>1</span>Pick flowers</button><button data-step="1"><span>2</span>Wrap it up</button><button data-step="2"><span>3</span>Add a note</button></nav>
+        <section id="step0" class="panel"><div class="panel-heading"><div class="eyebrow">A STEM FOR EVERY FEELING</div><h2>What would you pick?</h2><p>Mix your favourites. A little wild is lovely.</p></div><div id="flowerPicker" class="flower-picker"></div><div class="selection-line"><span id="limitText">Room for 4 more stems</span><button class="text-button" id="clearBtn">Clear flowers</button></div><button class="primary" id="toWrap">Find its wrapping <span>✳</span></button><p class="footnote">No green fingers required.</p></section>
+        <section id="step1" class="panel" hidden><div class="panel-heading"><div class="eyebrow">THE FINISHING TOUCHES</div><h2>A little dressed up.</h2><p>Good things deserve a little ribbon.</p></div><fieldset><legend>Wrapping paper</legend><div id="paperPicker" class="swatches"></div></fieldset><fieldset><legend>Tie it with a ribbon</legend><div id="ribbonPicker" class="swatches"></div></fieldset><div class="wrap-note">Like the corner flower shop.<br><em>Except this one never closes.</em></div><button class="primary" id="toNote">Tuck in a note <span>✳</span></button></section>
+        <section id="step2" class="panel" hidden><div class="panel-heading"><div class="eyebrow">THE PART THAT MAKES IT THEIRS</div><h2>Say it your way.</h2><p>A few honest words are more than enough.</p></div><label>For <input id="recipient" maxlength="40" placeholder="Your favourite person's name" autocomplete="off"></label><label>Your little note <textarea id="message" maxlength="300" rows="3" placeholder="I saw these and thought of you."></textarea></label><div class="char-count" id="charCount">0 / 300</div><label>With love, <input id="sender" maxlength="40" placeholder="Your name" autocomplete="off"></label><button class="primary" id="previewBtn">See their surprise <span>♡</span></button><button class="secondary" id="shareBtn">Copy gift link</button><p class="footnote">A tiny gift. A very big feeling.</p></section>
+      </div>
+    </section>
+    <section class="under-note"><span class="small-flower">✳</span><p>Not every gift needs an occasion.<br><em>Sometimes, “I thought of you” is enough.</em></p></section>
+  </main>
+  <main id="gift" class="gift" hidden><div class="eyebrow">A LITTLE SOMETHING, JUST FOR YOU</div><h1 id="giftTitle">Someone picked<br>these for <em>you.</em></h1><p id="giftHint">Some lovely things are waiting inside.</p><div id="giftArt" class="gift-art"></div><button class="primary gift-open" id="openGift">Untie the ribbon <span>♡</span></button><article class="letter" id="letter" hidden><span class="eyebrow">A NOTE AMONG THE FLOWERS</span><h2 id="dear"></h2><p id="giftMessage"></p><p class="signature" id="giftSender"></p></article><div class="gift-actions"><button class="text-button" id="backBtn">Back to my bouquet</button><a href="./" id="makeOwn">Pick flowers for someone else</a></div></main>
+  <footer><span>picked for you.</span><span>Small gestures. Lasting feelings.</span><span>Made to make someone's day.</span></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="aboutDialog"><button class="dialog-close" id="closeAbout" aria-label="Close">×</button><span class="eyebrow">A SMALL CORNER OF THE INTERNET</span><h2>Just because.</h2><p>Pick flowers, choose the wrapping, and leave a note for someone you love. Your bouquet lives in its link — no account needed.</p><p>Anyone with your gift link can read the note. Keep it personal, but leave out sensitive information.</p><button class="primary" id="aboutDone">Let's pick some flowers</button></dialog>
+</body>
+</html>
